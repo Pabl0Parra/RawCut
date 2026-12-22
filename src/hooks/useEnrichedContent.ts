@@ -86,7 +86,7 @@ export function useEnrichedContent(rawItems: RawContentItem[]) {
 
     useEffect(() => {
         cancelledRef.current = false;
-        enrichItems();
+        void enrichItems();
         return () => {
             cancelledRef.current = true;
         };

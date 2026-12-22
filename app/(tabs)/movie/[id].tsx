@@ -87,8 +87,8 @@ export default function MovieDetailScreen(): React.JSX.Element {
     useEffect(() => {
         const movieId = parseMovieId(id);
         if (movieId !== null) {
-            loadMovie(movieId);
-            fetchVotes([movieId], "movie");
+            void loadMovie(movieId);
+            void fetchVotes([movieId], "movie");
         }
     }, [id, loadMovie, fetchVotes]);
 
@@ -153,9 +153,9 @@ export default function MovieDetailScreen(): React.JSX.Element {
                             isFavorite={isFavorite(movie.id, "movie")}
                             isInWatchlist={isInWatchlist(movie.id, "movie")}
                             isWatched={isWatched(movie.id, "movie")}
-                            onToggleFavorite={() => handleToggleFavorite(movie.id, "movie")}
-                            onToggleWatchlist={() => handleToggleWatchlist(movie.id, "movie")}
-                            onToggleWatched={() => handleToggleWatched(movie.id, "movie")}
+                            onToggleFavorite={() => { void handleToggleFavorite(movie.id, "movie"); }}
+                            onToggleWatchlist={() => { void handleToggleWatchlist(movie.id, "movie"); }}
+                            onToggleWatched={() => { void handleToggleWatched(movie.id, "movie"); }}
                             currentUserId={user?.id}
                         />
                     )}
@@ -213,7 +213,7 @@ export default function MovieDetailScreen(): React.JSX.Element {
             {showVotePicker && (
                 <VotePicker
                     current={userVote}
-                    onSelect={handleVote}
+                    onSelect={(...args: Parameters<typeof handleVote>) => { void handleVote(...args); }}
                     onClose={() => setShowVotePicker(false)}
                 />
             )}

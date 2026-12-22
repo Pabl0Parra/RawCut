@@ -52,7 +52,7 @@ export default function LoginScreen() {
             subtitle={t("auth.loginSubtitle")}
             error={error}
             isLoading={isLoading}
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={() => { void handleSubmit(onSubmit)(); }}
             submitButtonText={t("auth.loginTitle")}
             linkText={t("auth.noAccount")}
             linkLabel={t("common.signUp")}

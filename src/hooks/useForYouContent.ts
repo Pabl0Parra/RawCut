@@ -160,7 +160,7 @@ export const useForYouContent = (activeTab: ContentTab) => {
 
     useEffect(() => {
         if (activeTab === "foryou") {
-            fetchRecommendations();
+            void fetchRecommendations();
         }
     }, [activeTab, fetchRecommendations, authInitialized, contentLoaded]);
 

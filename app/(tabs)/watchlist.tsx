@@ -38,8 +38,8 @@ export default function WatchlistScreen() {
     useFocusEffect(
         useCallback(() => {
             if (user) {
-                fetchUserContent();
-                fetchTVProgress();
+                void fetchUserContent();
+                void fetchTVProgress();
             }
         }, [user])
     );
@@ -188,9 +188,9 @@ export default function WatchlistScreen() {
                     emptySubtitle={t("watchlist.emptySubtitle")}
                     emptyIcon="💔"
                     emptyAsset={EMPTY_WATCHLIST_ASSET}
-                    onToggleFavorite={handleToggleFavorite}
-                    onToggleWatchlist={handleToggleWatchlist}
-                    onToggleWatched={handleToggleWatched}
+                    onToggleFavorite={(...args: Parameters<typeof handleToggleFavorite>) => { void handleToggleFavorite(...args); }}
+                    onToggleWatchlist={(...args: Parameters<typeof handleToggleWatchlist>) => { void handleToggleWatchlist(...args); }}
+                    onToggleWatched={(...args: Parameters<typeof handleToggleWatched>) => { void handleToggleWatched(...args); }}
                     isInWatchlist={isInWatchlist}
                     isWatched={isWatched}
                     ListFooterComponent={statsSection}
@@ -225,9 +225,9 @@ export default function WatchlistScreen() {
                             emptySubtitle={t("watchlist.emptySubtitle")}
                             emptyIcon="💔"
                             emptyAsset={EMPTY_WATCHLIST_ASSET}
-                            onToggleFavorite={handleToggleFavorite}
-                            onToggleWatchlist={handleToggleWatchlist}
-                            onToggleWatched={handleToggleWatched}
+                            onToggleFavorite={(...args: Parameters<typeof handleToggleFavorite>) => { void handleToggleFavorite(...args); }}
+                            onToggleWatchlist={(...args: Parameters<typeof handleToggleWatchlist>) => { void handleToggleWatchlist(...args); }}
+                            onToggleWatched={(...args: Parameters<typeof handleToggleWatched>) => { void handleToggleWatched(...args); }}
                             isFavorite={isFavorite}
                             isInWatchlist={isInWatchlist}
                             isWatched={isWatched}

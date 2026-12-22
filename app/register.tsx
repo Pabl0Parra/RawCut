@@ -50,7 +50,7 @@ export default function RegisterScreen() {
             subtitle={t("auth.registerSubtitle")}
             error={error}
             isLoading={isLoading}
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={() => { void handleSubmit(onSubmit)(); }}
             submitButtonText={t("auth.registerButton")}
             linkText={t("auth.alreadyAccount")}
             linkLabel={t("common.signIn")}

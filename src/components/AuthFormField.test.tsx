@@ -11,7 +11,7 @@ const FormWrapper = ({ onSubmit, children }: { onSubmit: any, children: (control
     return (
         <View>
             {children(control)}
-            <Button title="Submit" onPress={handleSubmit(onSubmit)} />
+            <Button title="Submit" onPress={() => { void handleSubmit(onSubmit)(); }} />
         </View>
     );
 };

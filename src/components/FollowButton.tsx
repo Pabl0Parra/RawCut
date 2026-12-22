@@ -38,11 +38,13 @@ const FollowButton: React.FC<FollowButtonProps> = ({ targetUserId, compact = fal
                     {
                         text: t("social.unfollow"),
                         style: "destructive",
-                        onPress: async () => {
-                            setIsLoading(true);
-                            const ok = await unfollow(targetUserId);
-                            setIsLoading(false);
-                            if (!ok) Alert.alert(t("profile.alerts.errorTitle"), t("social.errorUnfollow"));
+                        onPress: () => {
+                            void (async () => {
+                                setIsLoading(true);
+                                const ok = await unfollow(targetUserId);
+                                setIsLoading(false);
+                                if (!ok) Alert.alert(t("profile.alerts.errorTitle"), t("social.errorUnfollow"));
+                            })();
                         },
                     },
                 ]
@@ -93,7 +95,7 @@ const FollowButton: React.FC<FollowButtonProps> = ({ targetUserId, compact = fal
     return (
         <TouchableOpacity
             style={buttonStyle}
-            onPress={handlePress}
+            onPress={(...args: Parameters<typeof handlePress>) => { void handlePress(...args); }}
             disabled={isLoading}
             activeOpacity={0.7}
         >

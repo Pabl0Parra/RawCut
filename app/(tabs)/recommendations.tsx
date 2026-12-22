@@ -79,14 +79,14 @@ export default function RecommendationsScreen(): React.JSX.Element {
             }
         };
 
-        loadTmdbData();
+        void loadTmdbData();
     }, [sent, received]);
 
     const handleToggleExpand = (id: string): void => {
         if (activeTab === "received") {
-            markAsRead(id);
+            void markAsRead(id);
         }
-        markCommentsAsRead(id);
+        void markCommentsAsRead(id);
         updateState({ expandedId: expandedId === id ? null : id });
     };
 
@@ -98,7 +98,7 @@ export default function RecommendationsScreen(): React.JSX.Element {
     };
 
     const handleMarkCommentsRead = (recommendationId: string): void => {
-        markCommentsAsRead(recommendationId);
+        void markCommentsAsRead(recommendationId);
     };
 
     const handleDeleteComment = async (
@@ -248,11 +248,11 @@ export default function RecommendationsScreen(): React.JSX.Element {
                 data={data}
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
-                onRefresh={async () => {
+                onRefresh={() => { void (async () => {
                     setIsRefreshing(true);
                     await fetchRecommendations({ force: true });
                     setIsRefreshing(false);
-                }}
+                })(); }}
                 refreshing={isRefreshing}
                 contentContainerStyle={styles.listContent}
                 showsVerticalScrollIndicator={false}

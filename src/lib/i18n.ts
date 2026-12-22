@@ -48,7 +48,7 @@ const resources = {
   ca: { translation: ca },
 };
 
-i18n
+void i18n
   .use(initReactI18next)
   .use(languageDetectorPlugin)
   .init({

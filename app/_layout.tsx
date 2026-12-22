@@ -32,7 +32,7 @@ import { movieKeys, tvKeys } from "../src/hooks/useHomeContent";
 
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 
-SplashScreen.preventAutoHideAsync();
+void SplashScreen.preventAutoHideAsync();
 
 const SESSION_INIT_TIMEOUT_MS = 8_000;
 
@@ -226,7 +226,7 @@ export default function RootLayout() {
             }),
         ]);
 
-        initSession();
+        void initSession();
 
         const handleDeepLink = async (url: string | null): Promise<void> => {
             if (!url) return;
@@ -249,7 +249,7 @@ export default function RootLayout() {
         };
 
         const deepLinkSub = Linking.addEventListener("url", (event) => {
-            handleDeepLink(event.url);
+            void handleDeepLink(event.url);
         });
 
         Linking.getInitialURL()
@@ -267,7 +267,7 @@ export default function RootLayout() {
 
     useEffect(() => {
         if (fontsLoaded || fontError) {
-            SplashScreen.hideAsync();
+            void SplashScreen.hideAsync();
         }
     }, [fontsLoaded, fontError]);
 

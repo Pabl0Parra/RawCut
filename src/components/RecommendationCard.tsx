@@ -114,11 +114,13 @@ const RecommendationCard: React.FC<RecommendationCardProps> = ({
                 {
                     text: t("common.delete"),
                     style: "destructive",
-                    onPress: async () => {
-                        const success = await onDeleteRecommendation(item.id);
-                        if (!success) {
-                            Alert.alert(t("profile.alerts.errorTitle"), t("profile.alerts.errorDeleteAccount"));
-                        }
+                    onPress: () => {
+                        void (async () => {
+                            const success = await onDeleteRecommendation(item.id);
+                            if (!success) {
+                                Alert.alert(t("profile.alerts.errorTitle"), t("profile.alerts.errorDeleteAccount"));
+                            }
+                        })();
                     },
                 },
             ]
@@ -213,12 +215,12 @@ const RecommendationCard: React.FC<RecommendationCardProps> = ({
                                                 </Text>
                                                 {(isCurrentUser || isReceived) && (
                                                     <TouchableOpacity
-                                                        onPress={async () => {
+                                                        onPress={() => { void (async () => {
                                                             const success = await onDeleteComment(item.id, comment.id);
                                                             if (!success) {
                                                                 Alert.alert(t("profile.alerts.errorTitle"), t("profile.alerts.errorDeleteAccount"));
                                                             }
-                                                        }}
+                                                        })(); }}
                                                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                                                     >
                                                         <Ionicons name="trash-outline" size={14} color={Colors.metalSilver} />
@@ -244,7 +246,7 @@ const RecommendationCard: React.FC<RecommendationCardProps> = ({
                             />
                             <TouchableOpacity
                                 style={styles.sendButton}
-                                onPress={handleSubmitComment}
+                                onPress={(...args: Parameters<typeof handleSubmitComment>) => { void handleSubmitComment(...args); }}
                                 disabled={isSubmittingComment || !commentText.trim()}
                             >
                                 {isSubmittingComment ? (

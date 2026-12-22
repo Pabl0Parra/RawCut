@@ -82,10 +82,10 @@ export default function TabLayout() {
             useContentStore.getState();
         const { fetchFollowData, subscribeToRealtime: subscribeSocial } = useSocialStore.getState();
 
-        fetchRecommendations();
-        fetchUserContent();
-        fetchTVProgress();
-        fetchFollowData();
+        void fetchRecommendations();
+        void fetchUserContent();
+        void fetchTVProgress();
+        void fetchFollowData();
 
         const unsubscribe = subscribeToRealtime();
         const unsubscribeSocial = subscribeSocial();

@@ -75,10 +75,10 @@ const SectionCard = memo(function SectionCard({
                 isWatched={isWatched}
                 communityRating={communityRating}
                 userVote={userVote}
-                onToggleFavorite={() => onToggleFavorite(item.id, mediaType)}
-                onToggleWatchlist={() => onToggleWatchlist(item.id, mediaType)}
-                onToggleWatched={() => onToggleWatched(item.id, mediaType)}
-                onVote={(vote) => onVote(item.id, mediaType, vote)}
+                onToggleFavorite={() => { void onToggleFavorite(item.id, mediaType); }}
+                onToggleWatchlist={() => { void onToggleWatchlist(item.id, mediaType); }}
+                onToggleWatched={() => { void onToggleWatched(item.id, mediaType); }}
+                onVote={(vote) => { void onVote(item.id, mediaType, vote); }}
                 fullWidth
             />
         </View>

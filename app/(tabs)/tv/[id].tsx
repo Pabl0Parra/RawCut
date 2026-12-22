@@ -93,9 +93,9 @@ export default function TVDetailScreen(): React.JSX.Element {
     useEffect(() => {
         const tvId = parseTVShowId(id);
         if (tvId !== null) {
-            loadTVShow(tvId);
-            fetchVotes([tvId], "tv");
-            if (user) fetchTVProgress();
+            void loadTVShow(tvId);
+            void fetchVotes([tvId], "tv");
+            if (user) void fetchTVProgress();
         }
     }, [id, user, loadTVShow, fetchTVProgress, fetchVotes]);
 
@@ -156,7 +156,7 @@ export default function TVDetailScreen(): React.JSX.Element {
             season={item}
             tvShowId={tvShow?.id ?? 0}
             isWatched={isSeasonWatched(tvShow?.id ?? 0, item.season_number, item.episode_count)}
-            onPress={handleOpenSeasonModal}
+            onPress={(...args: Parameters<typeof handleOpenSeasonModal>) => { void handleOpenSeasonModal(...args); }}
         />
     );
 
@@ -226,9 +226,9 @@ export default function TVDetailScreen(): React.JSX.Element {
                             isFavorite={isFavorite(tvShow.id, TV_MEDIA_TYPE)}
                             isInWatchlist={isInWatchlist(tvShow.id, TV_MEDIA_TYPE)}
                             isWatched={isWatched(tvShow.id, TV_MEDIA_TYPE)}
-                            onToggleFavorite={() => handleToggleFavorite(tvShow.id, TV_MEDIA_TYPE)}
-                            onToggleWatchlist={() => handleToggleWatchlist(tvShow.id, TV_MEDIA_TYPE)}
-                            onToggleWatched={() => handleToggleWatched(tvShow.id, TV_MEDIA_TYPE)}
+                            onToggleFavorite={() => { void handleToggleFavorite(tvShow.id, TV_MEDIA_TYPE); }}
+                            onToggleWatchlist={() => { void handleToggleWatchlist(tvShow.id, TV_MEDIA_TYPE); }}
+                            onToggleWatched={() => { void handleToggleWatched(tvShow.id, TV_MEDIA_TYPE); }}
                             currentUserId={user?.id}
                         />
                     )}
@@ -320,7 +320,7 @@ export default function TVDetailScreen(): React.JSX.Element {
             {showVotePicker && (
                 <VotePicker
                     current={userVote}
-                    onSelect={handleVote}
+                    onSelect={(...args: Parameters<typeof handleVote>) => { void handleVote(...args); }}
                     onClose={() => setShowVotePicker(false)}
                 />
             )}

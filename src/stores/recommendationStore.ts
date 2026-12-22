@@ -386,7 +386,7 @@ export const useRecommendationStore = create<RecommendationState>((set, get) => 
                     filter: `receiver_id=eq.${user.id}`,
                 },
                 () => {
-                    get().fetchRecommendations();
+                    void get().fetchRecommendations();
                 }
             )
             .on(
@@ -401,8 +401,8 @@ export const useRecommendationStore = create<RecommendationState>((set, get) => 
             .subscribe();
 
         return () => {
-            supabase.removeChannel(commentsChannel);
-            supabase.removeChannel(recommendationsChannel);
+            void supabase.removeChannel(commentsChannel);
+            void supabase.removeChannel(recommendationsChannel);
         };
     },
 

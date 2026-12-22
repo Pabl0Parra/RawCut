@@ -134,7 +134,7 @@ export const HeaderRight = () => {
             "¿Estás seguro de que quieres cerrar sesión?",
             [
                 { text: "Cancelar", style: "cancel" },
-                { text: "Cerrar Sesión", style: "destructive", onPress: signOut }
+                { text: "Cerrar Sesión", style: "destructive", onPress: (...args: Parameters<typeof signOut>) => { void signOut(...args); } }
             ]
         );
     };

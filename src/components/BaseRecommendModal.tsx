@@ -373,7 +373,7 @@ export const BaseRecommendModal: React.FC<BaseRecommendModalProps> = ({
                                     placeholder={t("recommendations.searchPlaceholder")}
                                     placeholderTextColor="#71717a"
                                     value={searchQuery}
-                                    onChangeText={handleSearchUsers}
+                                    onChangeText={(...args: Parameters<typeof handleSearchUsers>) => { void handleSearchUsers(...args); }}
                                     onFocus={() => updateState({ showUserList: true })}
                                 />
                             </>
@@ -439,7 +439,7 @@ export const BaseRecommendModal: React.FC<BaseRecommendModalProps> = ({
                         <View style={styles.buttonContainer}>
                             <TouchableOpacity
                                 style={[styles.sendButton, !canSend && styles.disabledButton]}
-                                onPress={handleSendRecommendation}
+                                onPress={(...args: Parameters<typeof handleSendRecommendation>) => { void handleSendRecommendation(...args); }}
                                 disabled={!canSend}
                             >
                                 {isSending ? (

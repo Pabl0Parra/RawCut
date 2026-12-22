@@ -279,7 +279,7 @@ function UsernameEditor({
                 <View style={styles.editorButtons}>
                     <TouchableOpacity
                         style={styles.editorButtonSave}
-                        onPress={handleSave}
+                        onPress={(...args: Parameters<typeof handleSave>) => { void handleSave(...args); }}
                         disabled={isLoading}
                         accessibilityLabel="Guardar"
                     >
@@ -353,7 +353,7 @@ export default function ProfileScreen(): React.JSX.Element {
                 {
                     text: t("profile.avatar.takePhoto"),
                     onPress: () => {
-                        (async () => {
+                        void (async () => {
                             if (user?.id) {
                                 const url = await pickAndUploadAvatar(user.id, "camera");
                                 if (url) {
@@ -366,7 +366,7 @@ export default function ProfileScreen(): React.JSX.Element {
                 {
                     text: t("profile.avatar.chooseGallery"),
                     onPress: () => {
-                        (async () => {
+                        void (async () => {
                             if (user?.id) {
                                 const url = await pickAndUploadAvatar(user.id, "gallery");
                                 if (url) {
@@ -384,7 +384,7 @@ export default function ProfileScreen(): React.JSX.Element {
                 text: t("profile.avatar.deletePhoto"),
                 style: "destructive",
                 onPress: () => {
-                    (async () => {
+                    void (async () => {
                         if (user?.id) {
                             const success = await deleteAvatar(user.id, profile.avatar_url);
                             if (success) {
@@ -420,7 +420,7 @@ export default function ProfileScreen(): React.JSX.Element {
             t("profile.alerts.signOutText"),
             [
                 { text: t("profile.actions.cancel"), style: "cancel" },
-                { text: t("profile.actions.signOut"), style: "destructive", onPress: signOut },
+                { text: t("profile.actions.signOut"), style: "destructive", onPress: (...args: Parameters<typeof signOut>) => { void signOut(...args); } },
             ]
         );
     }, [signOut, t]);
@@ -436,7 +436,7 @@ export default function ProfileScreen(): React.JSX.Element {
                     text: t("profile.alerts.deleteAccountConfirm"),
                     style: "destructive",
                     onPress: () => {
-                        (async () => {
+                        void (async () => {
 
                             if (profile?.avatar_url && user?.id) {
                                 await deleteAvatar(user.id, profile.avatar_url);
@@ -672,7 +672,7 @@ export default function ProfileScreen(): React.JSX.Element {
                                     i18n.language === lang.code && styles.languageOptionSelected
                                 ]}
                                 onPress={() => {
-                                    i18n.changeLanguage(lang.code);
+                                    void i18n.changeLanguage(lang.code);
                                     setIsLanguageModalVisible(false);
                                 }}
                             >

@@ -43,7 +43,7 @@ export default function StatsScreen() {
     const { fetchAllUserVotes } = useVoteStore();
 
     useEffect(() => {
-        fetchAllUserVotes();
+        void fetchAllUserVotes();
     }, []);
 
     if (isLoading || !stats) {

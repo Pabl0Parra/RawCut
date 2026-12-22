@@ -190,7 +190,7 @@ export function useWatchlistData() {
 
     useEffect(() => {
         cancelledRef.current = false;
-        fetchData();
+        void fetchData();
         return () => {
             cancelledRef.current = true;
         };

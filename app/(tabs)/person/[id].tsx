@@ -63,7 +63,7 @@ export default function PersonDetailScreen(): JSX.Element {
     useEffect(() => {
         const personId = Number.parseInt(id, 10);
         if (!Number.isNaN(personId)) {
-            loadData(personId);
+            void loadData(personId);
         }
     }, [id, loadData]);
 

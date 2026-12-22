@@ -45,7 +45,7 @@ export const SeasonModal: React.FC<SeasonModalProps> = ({
                 tvShowId={tvShowId}
                 seasonNumber={seasonNumber ?? 0}
                 isWatched={watched}
-                onToggleWatched={() => handleToggleEpisode(item.episode_number)}
+                onToggleWatched={() => { void handleToggleEpisode(item.episode_number); }}
                 onPress={() => onSelectEpisode(item)}
             />
         );

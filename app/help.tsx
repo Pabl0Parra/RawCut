@@ -108,9 +108,9 @@ export default function HelpCenterScreen(): React.JSX.Element {
         const body = t('help.contact.body');
         const mailtoUrl = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        Linking.canOpenURL(mailtoUrl).then((supported) => {
+        void Linking.canOpenURL(mailtoUrl).then((supported) => {
             if (supported) {
-                Linking.openURL(mailtoUrl);
+                void Linking.openURL(mailtoUrl);
             }
         });
     };

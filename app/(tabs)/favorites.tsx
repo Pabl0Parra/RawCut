@@ -43,7 +43,7 @@ export default function FavoritesScreen() {
     useFocusEffect(
         useCallback(() => {
             if (!user) return;
-            useContentStore.getState().fetchUserContent();
+            void useContentStore.getState().fetchUserContent();
         }, [user]),
     );
 
@@ -112,9 +112,9 @@ export default function FavoritesScreen() {
                         emptySubtitle={t("favorites.emptySubtitle")}
                         emptyIcon="💔"
                         emptyAsset={require("../../assets/icons/broken-heart.png")}
-                        onToggleFavorite={handleToggleFavorite}
-                        onToggleWatchlist={handleToggleWatchlist}
-                        onToggleWatched={handleToggleWatched}
+                        onToggleFavorite={(...args: Parameters<typeof handleToggleFavorite>) => { void handleToggleFavorite(...args); }}
+                        onToggleWatchlist={(...args: Parameters<typeof handleToggleWatchlist>) => { void handleToggleWatchlist(...args); }}
+                        onToggleWatched={(...args: Parameters<typeof handleToggleWatched>) => { void handleToggleWatched(...args); }}
                         isFavorite={isFavorite}
                         isInWatchlist={isInWatchlist}
                         isWatched={isWatched}

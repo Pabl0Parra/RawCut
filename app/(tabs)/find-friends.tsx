@@ -131,7 +131,7 @@ export default function FindFriendsScreen() {
     useFocusEffect(
         useCallback(() => {
             if (!user) return;
-            fetchFollowData({ force: true });
+            void fetchFollowData({ force: true });
         }, [user, fetchFollowData])
     );
 
@@ -140,12 +140,12 @@ export default function FindFriendsScreen() {
             setSearchResults([]);
             return;
         }
-        const timer = setTimeout(async () => {
+        const timer = setTimeout(() => { void (async () => {
             setIsSearching(true);
             const results = await searchUsers(query, user?.id);
             setSearchResults(results);
             setIsSearching(false);
-        }, 350);
+        })(); }, 350);
         return () => clearTimeout(timer);
     }, [query, user?.id]);
 
@@ -247,8 +247,8 @@ export default function FindFriendsScreen() {
                                 <PendingRow
                                     profile={follow.profile}
                                     followId={follow.id}
-                                    onAccept={() => handleAccept(follow.id, follow.follower_id)}
-                                    onDecline={() => handleDecline(follow.id)}
+                                    onAccept={() => { void handleAccept(follow.id, follow.follower_id); }}
+                                    onDecline={() => { void handleDecline(follow.id); }}
                                 />
                             ) : null;
                         }

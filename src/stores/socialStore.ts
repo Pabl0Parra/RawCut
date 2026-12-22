@@ -257,14 +257,14 @@ export const useSocialStore = create<SocialState>((set, get) => ({
                     if (newRequest.status === "pending") {
                         set({ justReceivedRequestId: newRequest.id });
                         // Also fetch data to update the badge count
-                        get().fetchFollowData({ force: true });
+                        void get().fetchFollowData({ force: true });
                     }
                 }
             )
             .subscribe();
 
         return () => {
-            supabase.removeChannel(subscription);
+            void supabase.removeChannel(subscription);
         };
     },
 

@@ -141,10 +141,10 @@ const MovieCardItem = memo(function MovieCardItem({
             isWatched={isWatched}
             communityRating={communityRating}
             userVote={userVote}
-            onToggleFavorite={() => handleToggleFavorite(item.id, mediaType)}
-            onToggleWatchlist={() => handleToggleWatchlist(item.id, mediaType)}
-            onToggleWatched={() => handleToggleWatched(item.id, mediaType)}
-            onVote={(vote) => handleVote(item.id, mediaType, vote)}
+            onToggleFavorite={() => { void handleToggleFavorite(item.id, mediaType); }}
+            onToggleWatchlist={() => { void handleToggleWatchlist(item.id, mediaType); }}
+            onToggleWatched={() => { void handleToggleWatched(item.id, mediaType); }}
+            onVote={(vote) => { void handleVote(item.id, mediaType, vote); }}
             fullWidth={fullWidth}
         />
     );
@@ -279,7 +279,7 @@ export default function HomeScreen(): JSX.Element {
     useEffect(() => {
         if (data.length === 0) return;
         const ids = data.map((item) => item.id);
-        useVoteStore.getState().fetchVotes(ids, mediaType);
+        void useVoteStore.getState().fetchVotes(ids, mediaType);
     }, [data.length, mediaType]);
 
     // ─── On focus: refresh user data + scroll to top ─────────────────────
@@ -291,8 +291,8 @@ export default function HomeScreen(): JSX.Element {
             if (!user) return;
 
             const { fetchUserContent, fetchTVProgress } = useContentStore.getState();
-            fetchUserContent();
-            fetchTVProgress();
+            void fetchUserContent();
+            void fetchTVProgress();
 
             const { profile } = useAuthStore.getState();
             const hasGenericUsername = profile?.username?.startsWith("user_") ?? false;
@@ -591,7 +591,7 @@ export default function HomeScreen(): JSX.Element {
                 setActiveTab={setActiveTab}
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
-                handleSearch={handleSearch}
+                handleSearch={(...args: Parameters<typeof handleSearch>) => { void handleSearch(...args); }}
                 handleClearSearch={handleClearSearch}
                 filtersActive={filtersActive}
                 handleOpenFilters={handleOpenFilters}
@@ -642,7 +642,7 @@ export default function HomeScreen(): JSX.Element {
                     refreshControl={
                         <RefreshControl
                             refreshing={refreshing}
-                            onRefresh={handleRefresh}
+                            onRefresh={(...args: Parameters<typeof handleRefresh>) => { void handleRefresh(...args); }}
                             tintColor={Colors.vibrantRed}
                             colors={[Colors.vibrantRed]}
                         />
