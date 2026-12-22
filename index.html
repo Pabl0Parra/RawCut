@@ -162,10 +162,11 @@
       top: 0;
       height: 100vh;
       display: flex;
-      align-items: center;
+      /* centre in the space below the fixed nav; "safe" keeps the top visible if content is taller */
+      align-items: safe center;
       justify-content: center;
       overflow: hidden;
-      padding: 0 4rem;
+      padding: 5.5rem 4rem 1.5rem;
       padding-left: max(4rem, env(safe-area-inset-left));
       padding-right: max(4rem, env(safe-area-inset-right));
     }
@@ -297,7 +298,7 @@
 
     .hero-title {
       font-family: 'Metal Mania', cursive;
-      font-size: clamp(2.4rem, 7.5vw, 6.5rem);
+      font-size: clamp(2.4rem, min(7.5vw, 10vh), 6.5rem);
       line-height: 0.85;
       text-transform: uppercase;
       margin-bottom: 2rem;
@@ -437,7 +438,7 @@
     }
 
     .hero-logo-img {
-      height: clamp(4.5rem, 11vw, 8.5rem);
+      height: clamp(3.5rem, min(11vw, 12vh), 8.5rem);
       max-width: min(90vw, 680px);
       width: auto;
       object-fit: contain;
@@ -1003,6 +1004,13 @@
     }
 
 
+
+    /* short desktop windows: the scroll hint would sit on the tech tags */
+    @media (min-width: 769px) and (max-height: 760px) {
+      .scroll-hint {
+        display: none;
+      }
+    }
 
     @media (max-width: 768px) {
       nav {
